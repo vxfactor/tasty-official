@@ -1,32 +1,35 @@
 /* ==========================================================================
-   Silver AI Consulting — Design System
-   Clean, modern, scannable. Reference: morningside.ai / benai.co
+   Tasty AI — Design System
+   Warm Noir. Syne + Outfit. Terracotta + brass accents.
    ========================================================================== */
 
 /* --- CSS Custom Properties --- */
 :root {
-  --bg-cream: #f5f1ee;
-  --bg-beige: #e8e2de;
-  --bg-white: #feffff;
-  --bg-dark: #493b35;
+  --bg-cream: #141210;
+  --bg-sand: #1a1714;
+  --bg-white: #1e1b17;
+  --bg-dark: #0c0a08;
 
-  --text-primary: #493b35;
-  --text-secondary: #7a6b62;
-  --text-on-dark: #feffff;
-  --text-on-dark-muted: #d9d0c9;
+  --text-primary: #ede8e0;
+  --text-secondary: #a09888;
+  --text-on-dark: #ede8e0;
+  --text-on-dark-muted: #b8ad9e;
 
-  --accent: #f24b2e;
-  --accent-hover: #d93e23;
-  --accent-warm: #a58372;
+  --accent: #d4603a;
+  --accent-hover: #e0724c;
+  --accent-warm: #c9a96e;
+  --accent-gold: #c9a96e;
 
-  --border: #d9d0c9;
-  --border-on-dark: rgba(165, 131, 114, 0.3);
+  --espresso-light: #2a2420;
 
-  --shadow: rgba(73, 59, 53, 0.08);
-  --shadow-lg: rgba(73, 59, 53, 0.12);
+  --border: rgba(237, 232, 224, 0.1);
+  --border-on-dark: rgba(201, 169, 110, 0.2);
 
-  --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --shadow-lg: rgba(0, 0, 0, 0.5);
+
+  --font-heading: 'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   --container-max: 1200px;
   --nav-height: 72px;
@@ -56,6 +59,7 @@ html {
 body {
   font-family: var(--font-body);
   font-size: 1rem;
+  font-weight: 400;
   line-height: 1.6;
   color: var(--text-primary);
   background-color: var(--bg-cream);
@@ -78,7 +82,7 @@ ul {
 }
 
 ::selection {
-  background: rgba(242, 75, 46, 0.15);
+  background: rgba(212, 96, 58, 0.25);
   color: var(--text-primary);
 }
 
@@ -120,6 +124,11 @@ h1, h2 {
   font-weight: 700;
   line-height: 1.15;
   color: var(--text-primary);
+}
+
+h1 em, h2 em {
+  font-style: normal;
+  color: var(--accent);
 }
 
 h3 {
@@ -166,13 +175,13 @@ h3 {
 }
 
 .btn:focus-visible {
-  outline: 2px solid rgba(242, 75, 46, 0.4);
+  outline: 2px solid rgba(212, 96, 58, 0.5);
   outline-offset: 2px;
 }
 
 .btn-primary {
   background: var(--accent);
-  color: var(--bg-white);
+  color: #fff;
   padding: 0.75rem 1.5rem;
 }
 
@@ -211,7 +220,7 @@ h3 {
   left: 0;
   right: 0;
   z-index: 10000;
-  background: rgba(245, 241, 238, 0.95);
+  background: rgba(20, 18, 16, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid transparent;
@@ -303,8 +312,8 @@ h3 {
   background-color: var(--bg-cream);
 }
 
-.section-beige {
-  background-color: var(--bg-beige);
+.section-sand {
+  background-color: var(--bg-sand);
 }
 
 .section-white {
@@ -349,6 +358,11 @@ h3 {
   transform: translateY(20px);
 }
 
+.hero-headline em {
+  font-style: italic;
+  color: var(--accent);
+}
+
 .hero-sub {
   font-size: clamp(1rem, 1.5vw, 1.1875rem);
   font-weight: 400;
@@ -391,63 +405,6 @@ h3 {
 }
 
 /* ==========================================================================
-   LOGO BAR
-   ========================================================================== */
-
-.logo-bar {
-  padding: 2rem 0;
-  background-color: var(--bg-cream);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.logo-bar-text {
-  text-align: center;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  letter-spacing: 0.02em;
-}
-
-/* ==========================================================================
-   FEATURED TESTIMONIAL
-   ========================================================================== */
-
-.featured-testimonial-section {
-  padding: clamp(48px, 6vw, 80px) 0;
-}
-
-.featured-testimonial {
-  max-width: 720px;
-  margin: 0 auto;
-  text-align: center;
-  background: var(--bg-cream);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: clamp(2rem, 4vw, 3rem);
-  box-shadow: 6px 6px 0 0 var(--text-primary);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.featured-testimonial:hover {
-  box-shadow: 8px 8px 0 0 var(--text-primary);
-  transform: translate(-2px, -2px);
-}
-
-.featured-testimonial-quote {
-  font-family: var(--font-heading);
-  font-size: clamp(1.125rem, 2vw, 1.375rem);
-  font-style: italic;
-  line-height: 1.55;
-  color: var(--text-primary);
-  margin-bottom: 1.5rem;
-}
-
-.featured-testimonial .testimonial-author {
-  justify-content: center;
-}
-
-/* ==========================================================================
    CARDS (shared)
    ========================================================================== */
 
@@ -464,8 +421,8 @@ h3 {
 }
 
 .cards-2x2 {
-  grid-template-columns: repeat(3, 1fr);
-  max-width: 1200px;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 960px;
 }
 
 .card {
@@ -475,14 +432,24 @@ h3 {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 28px;
-  box-shadow: 6px 6px 0 0 var(--text-primary);
+  box-shadow: 6px 6px 0 0 var(--accent);
   transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
 .card:hover {
-  box-shadow: 8px 8px 0 0 var(--text-primary);
+  box-shadow: 8px 8px 0 0 var(--accent);
   transform: translate(-2px, -2px);
   border-color: var(--accent-warm);
+}
+
+.card-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: 0.75rem;
 }
 
 .card-title {
@@ -496,7 +463,7 @@ h3 {
   line-height: 1.55;
 }
 
-/* Bonus line below What We Do cards */
+/* Bonus line below service cards */
 .bonus-line {
   text-align: center;
   max-width: 640px;
@@ -507,131 +474,47 @@ h3 {
 }
 
 /* ==========================================================================
-   TESTIMONIALS
+   STATS / RESULTS
    ========================================================================== */
 
-.testimonials-grid {
+.stats-row {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  max-width: 880px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  max-width: 960px;
   margin: 0 auto;
+  text-align: center;
 }
 
-.testimonial-card {
-  background: var(--bg-cream);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 28px 32px;
+.stat-item {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 6px 6px 0 0 var(--text-primary);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  gap: 0.5rem;
 }
 
-.testimonial-card:hover {
-  box-shadow: 8px 8px 0 0 var(--text-primary);
-  transform: translate(-2px, -2px);
+.stat-number {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--accent);
+  line-height: 1;
 }
 
-.testimonial-quote {
-  font-size: 1rem;
-  font-style: italic;
-  line-height: 1.6;
-  color: var(--text-primary);
-  margin-bottom: 1.25rem;
-}
-
-.testimonial-author {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.testimonial-img {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.testimonial-name {
-  display: block;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 0.9375rem;
-  color: var(--text-primary);
-}
-
-.testimonial-role {
-  display: block;
-  font-size: 0.8125rem;
+.stat-label {
+  font-size: 0.875rem;
   color: var(--text-secondary);
-  margin-top: 2px;
+  line-height: 1.4;
 }
 
 /* ==========================================================================
-   OFFERS
+   OFFERS CTA TEXT
    ========================================================================== */
-
-.offer-icon {
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0;
-  background: var(--accent-light);
-  color: var(--accent);
-  margin-bottom: 1rem;
-}
-
-.offer-card-flagship .offer-icon {
-  background: var(--accent);
-  color: #fff;
-}
-
-.offer-card-flagship {
-  border-color: var(--accent);
-  border-width: 2px;
-}
 
 .offers-cta-text {
   text-align: center;
   margin-top: 2rem;
   font-size: 0.9375rem;
   color: var(--text-secondary);
-}
-
-/* ==========================================================================
-   GUARANTEE
-   ========================================================================== */
-
-.guarantee-block {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 3rem;
-  text-align: center;
-  border: 2px solid var(--accent);
-  border-radius: var(--radius-lg);
-  background: var(--bg-cream);
-  box-shadow: 6px 6px 0 0 var(--text-primary);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.guarantee-block:hover {
-  box-shadow: 8px 8px 0 0 var(--text-primary);
-  transform: translate(-2px, -2px);
-}
-
-.guarantee-headline {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(1.375rem, 2.5vw, 1.75rem);
-  line-height: 1.3;
-  color: var(--text-primary);
-  margin: 0;
 }
 
 /* ==========================================================================
@@ -714,13 +597,14 @@ h3 {
   margin-left: auto;
   margin-right: auto;
   text-align: center;
-  margin-bottom: 3.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .final-cta-sub {
   font-size: 1.0625rem;
   color: var(--text-on-dark-muted);
   margin-bottom: 2rem;
+  line-height: 1.6;
 }
 
 .final-cta-buttons {
@@ -728,15 +612,6 @@ h3 {
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-}
-
-.final-secondary-cta {
-  color: var(--text-on-dark-muted);
-  text-decoration-color: var(--border-on-dark);
-}
-
-.final-secondary-cta:hover {
-  text-decoration-color: var(--text-on-dark-muted);
 }
 
 /* ==========================================================================
@@ -758,6 +633,12 @@ h3 {
 .footer-col p {
   font-size: 0.875rem;
   color: var(--text-on-dark-muted);
+}
+
+.footer-tagline p {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-size: 0.9375rem;
 }
 
 .footer-links {
@@ -802,7 +683,7 @@ h3 {
   right: 0;
   z-index: 9999;
   padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
-  background: rgba(245, 241, 238, 0.95);
+  background: rgba(20, 18, 16, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border);
@@ -834,17 +715,20 @@ h3 {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* Let the last card span full width if odd */
+  .cards-3 .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 50%;
+    justify-self: center;
+  }
+
   .cards-2x2 {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* Let the flagship card span full width on its own row */
-  .cards-2x2 .offer-card-flagship {
-    grid-column: 1 / -1;
-  }
-
-  .testimonials-grid {
+  .stats-row {
     grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
   }
 
   .about-layout {
@@ -947,7 +831,7 @@ h3 {
     width: 100%;
   }
 
-  /* --- Section spacing (more breathing room) --- */
+  /* --- Section spacing --- */
   .section-headline {
     margin-bottom: 2.5rem;
   }
@@ -963,19 +847,14 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  /* --- Testimonials --- */
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .cards-3 .card:last-child:nth-child(odd) {
+    max-width: 100%;
   }
 
-  /* --- Featured testimonial --- */
-  .featured-testimonial {
-    padding: clamp(1.5rem, 4vw, 2.5rem);
-  }
-
-  .featured-testimonial-quote {
-    margin-bottom: 1.75rem;
+  /* --- Stats --- */
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
   }
 
   /* --- About --- */
@@ -999,14 +878,9 @@ h3 {
     margin-bottom: 1.25rem;
   }
 
-  /* --- Guarantee --- */
-  .guarantee-block {
-    padding: 2rem 1.5rem;
-  }
-
   /* --- Final CTA --- */
   .final-cta-headline {
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.25rem;
   }
 
   .final-cta-buttons .btn-lg {
@@ -1030,19 +904,13 @@ h3 {
     display: none;
   }
 
-  /* --- Box shadows (reduce on mobile to prevent overflow) --- */
-  .card,
-  .testimonial-card,
-  .featured-testimonial,
-  .guarantee-block {
-    box-shadow: 4px 4px 0 0 var(--text-primary);
+  /* --- Box shadows (reduce on mobile) --- */
+  .card {
+    box-shadow: 4px 4px 0 0 var(--accent);
   }
 
-  .card:hover,
-  .testimonial-card:hover,
-  .featured-testimonial:hover,
-  .guarantee-block:hover {
-    box-shadow: 4px 4px 0 0 var(--text-primary);
+  .card:hover {
+    box-shadow: 4px 4px 0 0 var(--accent);
     transform: none;
   }
 
@@ -1081,12 +949,16 @@ h3 {
     padding: 24px 20px;
   }
 
-  .testimonial-card {
-    padding: 24px 20px;
-  }
-
   .nav-logo-img {
     height: 44px;
+  }
+
+  .stats-row {
+    gap: 1.25rem;
+  }
+
+  .stat-number {
+    font-size: 1.75rem;
   }
 }
 

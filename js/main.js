@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Silver AI Consulting — Animations & Interactions
+   Tasty AI — Animations & Interactions
    ========================================================================== */
 
 (function () {
@@ -104,26 +104,14 @@
         opacity: 1, y: 0, duration: 0.5, ease: ease
       }, '-=0.25');
 
-    /* --- Logo Bar --- */
-    gsap.from('.logo-bar-text', {
-      scrollTrigger: { trigger: '.logo-bar', start: 'top 90%' },
-      opacity: 0, y: 12, duration: 0.5, ease: ease
-    });
-
-    /* --- Featured Testimonial --- */
-    gsap.from('.featured-testimonial', {
-      scrollTrigger: { trigger: '.featured-testimonial-section', start: 'top 85%' },
+    /* --- Services --- */
+    gsap.from('#services .section-headline', {
+      scrollTrigger: { trigger: '#services', start: 'top 80%' },
       opacity: 0, y: 20, duration: 0.6, ease: ease
     });
 
-    /* --- What We Do --- */
-    gsap.from('#what-we-do .section-headline', {
-      scrollTrigger: { trigger: '#what-we-do', start: 'top 80%' },
-      opacity: 0, y: 20, duration: 0.6, ease: ease
-    });
-
-    gsap.from('#what-we-do .card', {
-      scrollTrigger: { trigger: '#what-we-do .cards-grid', start: 'top 82%' },
+    gsap.from('#services .card', {
+      scrollTrigger: { trigger: '#services .cards-grid', start: 'top 82%' },
       opacity: 0, y: 24, duration: 0.6, stagger: 0.12, ease: ease, clearProps: 'all'
     });
 
@@ -132,20 +120,14 @@
       opacity: 0, y: 12, duration: 0.5, ease: ease
     });
 
-    /* --- Testimonials --- */
-    gsap.from('.testimonial-card', {
-      scrollTrigger: { trigger: '.testimonials-grid', start: 'top 82%' },
-      opacity: 0, y: 24, duration: 0.6, stagger: 0.1, ease: ease, clearProps: 'all'
-    });
-
-    /* --- Offers --- */
-    gsap.from('#offers .section-headline', {
-      scrollTrigger: { trigger: '#offers', start: 'top 80%' },
+    /* --- Method --- */
+    gsap.from('#method .section-headline', {
+      scrollTrigger: { trigger: '#method', start: 'top 80%' },
       opacity: 0, y: 20, duration: 0.6, ease: ease
     });
 
-    gsap.from('.offer-card', {
-      scrollTrigger: { trigger: '#offers .cards-grid', start: 'top 82%' },
+    gsap.from('.method-card', {
+      scrollTrigger: { trigger: '#method .cards-grid', start: 'top 82%' },
       opacity: 0, y: 24, duration: 0.6, stagger: 0.1, ease: ease, clearProps: 'all'
     });
 
@@ -154,10 +136,10 @@
       opacity: 0, y: 12, duration: 0.5, ease: ease
     });
 
-    /* --- Guarantee --- */
-    gsap.from('.guarantee-block', {
-      scrollTrigger: { trigger: '#guarantee', start: 'top 80%' },
-      opacity: 0, y: 20, duration: 0.7, ease: ease
+    /* --- Stats --- */
+    gsap.from('.stat-item', {
+      scrollTrigger: { trigger: '.stats-row', start: 'top 82%' },
+      opacity: 0, y: 20, duration: 0.6, stagger: 0.1, ease: ease, clearProps: 'all'
     });
 
     /* --- About --- */
